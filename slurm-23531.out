@@ -1,0 +1,82 @@
+Intel(R) Parallel Studio XE 2020 Update 2 for Linux*
+Copyright 2009-2020 Intel Corporation.
+===== 1 núcleos, 100000000 elementos =====
+Elementos: 100000000  Núcleos: 1
+Time taken by reduction operation using a function: 0.1156227817526087 s
+And the result of the sum is: 49998146.53093029
+
+Time taken by reduction operation using numpy.sum(): 0.06447348940419034 s
+Now, the result using numpy.sum(): 49998146.53093509 
+
+Time taken by reduction operation using numpy.ndarray.sum(): 0.0644578724517487 s
+Now, the result using numpy.ndarray.sum(): 49998146.53093509
+Resultado con Pool(1): 49998146.53093029
+Tiempo con Pool(1): 1.893357670516707 s
+Resultado con prange (1 hilos): 49998146.53093029
+Tiempo con prange: 0.11550813255598769 s
+
+SPEEDUP  Pool: 0.06x   prange: 1.00x
+
+real	0m26.185s
+user	0m16.052s
+sys	0m4.320s
+===== 2 núcleos, 100000000 elementos =====
+Elementos: 100000000  Núcleos: 2
+Time taken by reduction operation using a function: 0.11572914815042168 s
+And the result of the sum is: 50002531.558285266
+
+Time taken by reduction operation using numpy.sum(): 0.06413291034987195 s
+Now, the result using numpy.sum(): 50002531.558273144 
+
+Time taken by reduction operation using numpy.ndarray.sum(): 0.06412246889667586 s
+Now, the result using numpy.ndarray.sum(): 50002531.558273144
+Resultado con Pool(2): 50002531.55826633
+Tiempo con Pool(2): 1.5807970884488896 s
+Resultado con prange (2 hilos): 50002531.55826633
+Tiempo con prange: 0.06116850669495762 s
+
+SPEEDUP  Pool: 0.07x   prange: 1.89x
+
+real	0m18.367s
+user	0m16.249s
+sys	0m4.292s
+===== 4 núcleos, 100000000 elementos =====
+Elementos: 100000000  Núcleos: 4
+Time taken by reduction operation using a function: 0.11575333845103158 s
+And the result of the sum is: 49997172.80721457
+
+Time taken by reduction operation using numpy.sum(): 0.06451470670290291 s
+Now, the result using numpy.sum(): 49997172.807189904 
+
+Time taken by reduction operation using numpy.ndarray.sum(): 0.06448713078862056 s
+Now, the result using numpy.ndarray.sum(): 49997172.807189904
+Resultado con Pool(4): 49997172.807189554
+Tiempo con Pool(4): 1.3973033865913749 s
+Resultado con prange (4 hilos): 49997172.807189554
+Tiempo con prange: 0.03183476941194385 s
+
+SPEEDUP  Pool: 0.08x   prange: 3.64x
+
+real	0m16.644s
+user	0m16.588s
+sys	0m4.356s
+===== 8 núcleos, 100000000 elementos =====
+Elementos: 100000000  Núcleos: 8
+Time taken by reduction operation using a function: 0.11586850710446014 s
+And the result of the sum is: 49998250.103839934
+
+Time taken by reduction operation using numpy.sum(): 0.06437509466195479 s
+Now, the result using numpy.sum(): 49998250.103837535 
+
+Time taken by reduction operation using numpy.ndarray.sum(): 0.06443929090164602 s
+Now, the result using numpy.ndarray.sum(): 49998250.103837535
+Resultado con Pool(8): 49998250.10383865
+Tiempo con Pool(8): 1.3159816160332412 s
+Resultado con prange (8 hilos): 49998250.10383865
+Tiempo con prange: 0.022722998051904142 s
+
+SPEEDUP  Pool: 0.09x   prange: 5.10x
+
+real	0m16.094s
+user	0m18.730s
+sys	0m4.497s
