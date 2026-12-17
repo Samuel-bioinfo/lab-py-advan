@@ -1,0 +1,26 @@
+#!/bin/bash 
+#SBATCH --job-name=gc 
+#SBATCH --partition=hpc-bio-mendel 
+#SBATCH --chdir=/home/alumno02/lab-py-advan 
+#SBATCH --ntasks=1 
+#SBATCH --cpus-per-task=8 
+#SBATCH --mem=16G 
+#SBATCH --time=01:00:00 
+#SBATCH --output=slurm-gc-%j.out
+
+# Uso: sbatch submit_GC_mendel-alumno02.sb NUM_SECUENCIAS LONGITUD
+N=$1
+LENGTH=$2 
+if [ -z "$N" ] || [ -z "$LENGTH" ]; then
+	echo "ERROR: faltan parametros. Uso: sbatch $0 100000 3000" 
+	exit 1 
+fi 
+
+module load anaconda/2025.06 
+export NUMBA_NUM_THREADS=$SLURM_CPUS_PER_TASK 
+
+for n in 1 2 4 8; do
+	echo "===== $n nucleos, $N secuencias x $LENGTH bases =====" 
+	export NPROC=$n 
+	time ipython GC_content-par-solution-alumno02.ipynb $N $LENGTH
+done
